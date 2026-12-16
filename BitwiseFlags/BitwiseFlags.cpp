@@ -20,9 +20,11 @@ int main()
 
     const unsigned int READ = 1 << 0;
     const unsigned int WRITE = 1 << 1;
-    const unsigned int DELETE = 1 << 2;      
-    unsigned int permissions = READ | DELETE;  // обьединение
-                                                    
+    const unsigned int DELETE = 1 << 2;
+    unsigned int permissions;
+
+    cout << "Enter permissions: ";
+    cin >> permissions;
     if ((permissions & READ) != 0)                         
         cout << "\nREAD enabled\n";
 
@@ -31,6 +33,15 @@ int main()
 
     if ((permissions & DELETE) != 0)
         cout << "DELETE enabled\n";
+
+    const unsigned int READ_WRITE = READ | WRITE;   
+    const unsigned int FULL_ACCESS = READ | WRITE | DELETE;
+
+    if ((permissions & READ_WRITE) == READ_WRITE)
+        cout << "READ_WRITE enabled\n";
+
+    if ((permissions & FULL_ACCESS) == FULL_ACCESS)
+        cout << "FULL_ACCESS enabled\n";
 
     return 0;
 }
